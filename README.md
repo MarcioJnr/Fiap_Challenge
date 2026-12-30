@@ -48,7 +48,14 @@ API RESTful e aplicação Web (Razor Pages) desenvolvida como parte do desafio t
     * Localize a seção `ConnectionStrings`.
     * Ajuste o valor de `DefaultConnection` para corresponder à sua instância do SQL Server e ao banco de dados criado (ex: `"Server=localhost\\SQLEXPRESS01;Database=FiapChallenge;Integrated Security=True;TrustServerCertificate=True"`). Certifique-se de que a autenticação (Integrada ou SQL User/Password) está correta para seu ambiente.
 
-4.  **Configurar a URL da API na Aplicação Web (Opcional - se necessário):**
+4.  **Configurar a chave do JWT:**
+    * A chave não fica no repositório. Na pasta `FiapChallenge.API`, grave a sua com o User Secrets (use pelo menos 32 caracteres):
+        ```bash
+        dotnet user-secrets set "JwtSettings:SecretKey" "sua-chave-com-pelo-menos-32-caracteres"
+        ```
+    * Fora do ambiente de desenvolvimento, use a variável de ambiente `JwtSettings__SecretKey`.
+
+5.  **Configurar a URL da API na Aplicação Web (Opcional - se necessário):**
     * Abra o arquivo `FiapChallenge.Web/appsettings.json`.
     * Verifique se o valor em `ApiSettings:BaseUrl` corresponde à URL base da sua API quando ela estiver rodando (geralmente `https://localhost:7217/api/v1/` conforme configurado no `launchSettings.json` da API).
 
